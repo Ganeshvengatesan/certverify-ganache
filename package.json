@@ -1,0 +1,12 @@
+{
+  "name": "certverify-contracts",
+  "private": true,
+  "description": "Compile and deploy CertificateRegistry to the local Ganache chain",
+  "scripts": {
+    "ganache": "ganache --deterministic --chain.chainId 1337 --database.dbPath ../ganache-data --server.port 8545",
+    "deploy:local": "node deploy-local.js CertificateRegistry.sol 0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab"
+  },
+  "devDependencies": {
+    "solc": "0.8.24"
+  }
+}
