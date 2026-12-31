@@ -13,8 +13,9 @@ const errs = (out.errors || []).filter(e => e.severity === 'error');
 if (errs.length) { console.error(errs.map(e => e.formattedMessage).join('\n')); process.exit(1); }
 const bytecode = '0x' + out.contracts['CertificateRegistry.sol'].CertificateRegistry.evm.bytecode.object;
 
+const rpcUrl = process.env.RPC_URL || 'http://127.0.0.1:8545';
 const rpc = async (method, params = []) => {
-  const r = await fetch('http://127.0.0.1:8545', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const r = await fetch(rpcUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
   const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result;
 };
